@@ -20,6 +20,12 @@ flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/fl
 flatpak install --user flathub io.github.focustimerhq.FocusTimer
 ```
 
+Virtual machines (KVM/QEMU, libvirt, virt-manager; adds me to the `libvirt` and `kvm` groups):
+
+```bash
+~/dotfiles/install/virt-manager.sh   # then log out and back in
+```
+
 ## Packages
 
 | Package | Files | What's changed |
