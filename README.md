@@ -73,4 +73,7 @@ Breaks take over the screen with Focus Timer's full-screen break overlay (its de
   The app rewrites its own config file, so it isn't stowed.
 - **Emacs:** `omarchy-emacs-setup` writes `omarchy.el`, `shell-bashrc` and `themes/` into `~/.config/emacs`; they're Omarchy-managed, so they aren't stowed.
   First launch installs the EWS packages from MELPA, so give it a minute.
+- **Syncthing:** `~/Documents` syncs with `alteredcarbon` (folder ID `documents`). On each machine: `systemctl --user enable --now syncthing.service`,
+  then pair the devices and share the folder (`syncthing cli config ...` or the web UI at http://127.0.0.1:8384). The config holds the device keys, so it isn't stowed.
+  `~/Documents/.stignore` (not synced, so on both machines) skips Emacs `#auto-save#`, `backup~` and `.#lock` files.
 - **Default browser:** Brave, set with Omarchy's default-browser setting (`mimeapps.list` gets rewritten, so it isn't stowed).
