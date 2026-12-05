@@ -18,6 +18,7 @@
 -- Change an existing binding. o.rebind takes the same arguments as o.bind.
 -- This example replaces the default file manager with Flea.
 -- o.rebind("SUPER + SHIFT + F", "File manager", { launch = "flea" })
+o.rebind("SUPER + SHIFT + F", "File manager", { launch = "nautilus" })
 
 -- Disable a default binding without replacing it.
 -- hl.unbind("SUPER + SHIFT + B")
@@ -48,3 +49,7 @@ o.rebind("SUPER + SHIFT + L", "Swap window to the right", hl.dsp.window.swap({ d
 -- Keybinding help on SUPER+/ (was: monitor scaling up, moved to SUPER+CTRL+/)
 o.rebind("SUPER + SLASH", "Keybindings", "omarchy-menu-keybindings")
 o.rebind("SUPER + CTRL + SLASH", "Monitor scaling up", "omarchy-hyprland-monitor-scaling up")
+
+-- Emacs client on SUPER+SHIFT+N (was: default editor). Opens a frame on the
+-- emacs.service daemon; falls back to a standalone Emacs if it isn't running.
+o.rebind("SUPER + SHIFT + N", "Emacs", "emacsclient -c -a emacs")
