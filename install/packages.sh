@@ -54,7 +54,8 @@ flatpak install --user --noninteractive flathub io.github.focustimerhq.FocusTime
 # Other apps both machines have
 #   gparted:  partition editor
 #   usbutils: lsusb
-omarchy-pkg-add gparted usbutils
+#   fwupd:    firmware updates (omarchy update firmware)
+omarchy-pkg-add gparted usbutils fwupd
 
 # Steam, with the graphics drivers for this machine. Only on first install:
 # the installer launches Steam when it's done.

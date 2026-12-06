@@ -35,7 +35,7 @@ git checkout .   # put my versions back over any defaults --adopt pulled in
 | Syncthing | `~/Documents` sync (setup below) | `omarchy pkg add syncthing` |
 | Antigravity CLI | Second coding agent | `omarchy install ai cli agy` |
 | Steam | Games | `omarchy install gaming steam` (picks the graphics drivers) |
-| GParted, usbutils | Disk partitioning, `lsusb` | `omarchy pkg add gparted usbutils` |
+| GParted, usbutils, fwupd | Disk partitioning, `lsusb`, firmware updates | `omarchy pkg add gparted usbutils fwupd` |
 
 It also sets the same default apps on every machine: Brave (browser), Alacritty (terminal), Emacs (editor), Superwhisper (dictation) and Nautilus (folders),
 and turns on Omarchy's SSH agent (`gcr-ssh-agent`), turning off OpenSSH's `ssh-agent.socket` if it's on.
