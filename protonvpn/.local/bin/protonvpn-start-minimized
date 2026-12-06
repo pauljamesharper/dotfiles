@@ -1,0 +1,7 @@
+#!/bin/sh
+# Wait (up to 30s) for the tray (StatusNotifierWatcher) so Proton VPN can hide to it.
+for i in $(seq 60); do
+  busctl --user status org.kde.StatusNotifierWatcher >/dev/null 2>&1 && break
+  sleep 0.5
+done
+exec protonvpn-app --start-minimized
