@@ -12,4 +12,5 @@ source "$OMARCHY_PATH/default/bash/rc"
 #
 # Make an alias for invoking commands you use constantly
 # alias p='python'
-export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
+# Omarchy's SSH agent (gcr-ssh-agent; install/packages.sh turns it on)
+export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/gcr/ssh"

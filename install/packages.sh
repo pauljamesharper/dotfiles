@@ -1,0 +1,88 @@
+#!/bin/bash
+# Install every Arch and Flatpak package these dotfiles expect.
+# Run before stowing. Safe to re-run: each step is skipped if already done.
+# Virtual machines are separate: install/virt-manager.sh
+set -euo pipefail
+
+installed() { pacman -Q "$1" &>/dev/null; }
+
+# Arch packages without an Omarchy installer
+#   stow:               links this repo into ~
+#   flatpak:            for Focus Timer (below)
+#   proton-vpn-gtk-app: protonvpn autostart
+#   syncthing:          ~/Documents sync with alteredcarbon
+#   hunspell-en_au:     EWS spell-check (ews-hunspell-dictionaries is en_AU)
+#   inkscape:           EWS paperback export: the LaTeX svg package converts SVGs with it
+#   gimp:               image editing
+omarchy-pkg-add stow flatpak proton-vpn-gtk-app syncthing hunspell-en_au inkscape gimp
+
+# Full TeX Live (texlive-meta is every collection; texlive-lang is the language packs).
+# EWS PDF export needs latex, pdflatex, bibtex, dvipng; the paperback class
+# needs memoir (publishers), ebgaramond and ccicons (fontsextra). Several GB.
+mapfile -t texlive_lang < <(pacman -Sgq texlive-lang)
+omarchy-pkg-add texlive-meta "${texlive_lang[@]}"
+
+# Nautilus replaces Folio (hypr: Super + Shift + F). Both ship
+# org.freedesktop.FileManager1.service, so Folio has to go first.
+# Without Folio, file-open dialogs fall back to the GTK portal.
+if installed folio; then
+  omarchy-pkg-drop folio
+fi
+omarchy-pkg-add nautilus
+xdg-mime default org.gnome.Nautilus.desktop inode/directory
+
+# Emacs with Omarchy theme and font sync (hypr: Super + Shift + N, emacs, systemd).
+# The first daemon start downloads the EWS packages from MELPA: give it a minute.
+if ! installed omarchy-emacs; then
+  omarchy install editor emacs
+fi
+
+# Superwhisper (omarchy: tray panel). Only on first install: the installer
+# resets the recording shortcut.
+if ! installed superwhisper-bin; then
+  omarchy install dictation superwhisper
+fi
+
+# Coding agents: Claude Code (omarchy: default agent) and Antigravity
+omarchy install ai cli claude
+omarchy install ai cli agy
+
+# Focus Timer (omarchy: bar widget), from Flathub
+flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak install --user --noninteractive flathub io.github.focustimerhq.FocusTimer
+
+# Other apps both machines have
+#   gparted:  partition editor
+#   usbutils: lsusb
+omarchy-pkg-add gparted usbutils
+
+# Steam, with the graphics drivers for this machine. Only on first install:
+# the installer launches Steam when it's done.
+if ! installed steam; then
+  omarchy install gaming steam
+fi
+
+# Default apps: Brave, Alacritty, Emacs, Superwhisper; Nautilus for folders (above)
+if [[ $(omarchy default browser) != brave ]]; then
+  omarchy default browser --install brave
+fi
+if [[ $(omarchy default terminal) != alacritty ]]; then
+  omarchy default terminal --install alacritty
+fi
+if [[ $(omarchy default editor) != emacs ]]; then
+  omarchy default editor --install emacs
+fi
+if [[ $(omarchy default dictation) != superwhisper ]]; then
+  omarchy default dictation superwhisper
+fi
+
+# SSH agent: Omarchy's gcr-ssh-agent (bash/.bashrc points SSH_AUTH_SOCK at it).
+# OpenSSH's own agent would be a second, unused one.
+if systemctl --user -q is-enabled ssh-agent.socket 2>/dev/null; then
+  systemctl --user disable --now ssh-agent.socket
+fi
+if ! systemctl --user -q is-enabled gcr-ssh-agent.socket 2>/dev/null; then
+  omarchy-setup-security-ssh-agent
+fi
+
+echo "Done. Next: stow the configs (see README), then the machine setup steps."

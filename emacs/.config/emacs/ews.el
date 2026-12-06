@@ -260,14 +260,28 @@ current note."
 
 ;;;###autoload
 (defun ews-org-insert-screenshot ()
-  "Take a screenshot with the maim program and insert as an Org mode link."
+  "Take a region screenshot with Omarchy and insert it as an Org mode link.
+Upstream EWS uses maim, which only works on X11. Omarchy's screenshot
+tool (omasnap) can't save to a chosen file, so it saves into a temporary
+directory and the image is moved to FILENAME from there."
   (interactive)
-  (let ((filename (read-file-name "Enter filename for screenshot: " default-directory)))
+  (let ((filename (expand-file-name
+                   (read-file-name "Enter filename for screenshot: " default-directory)))
+        (tmpdir (make-temp-file "ews-screenshot-" t)))
     (unless (string-equal "png" (file-name-extension filename))
       (setq filename (concat (file-name-sans-extension filename) ".png")))
-    (call-process-shell-command (format "maim --select %s" filename))
+    (unwind-protect
+        (let ((process-environment (cons (concat "OMASNAP_SCREENSHOT_DIR=" tmpdir)
+                                         process-environment)))
+          (call-process "omarchy" nil nil nil "capture" "screenshot" "region" "save")
+          (let ((shot (car (directory-files tmpdir t "\\.png\\'"))))
+            (unless shot
+              (user-error "No screenshot taken"))
+            (make-directory (file-name-directory filename) t)
+            (rename-file shot filename 1)))
+      (delete-directory tmpdir t))
     (insert (format "#+caption: %s\n" (read-from-minibuffer "Caption: ")))
-    (insert (format "[[file:%s]]" filename))
+    (insert (format "[[file:%s]]" (file-relative-name filename)))
     (org-redisplay-inline-images)))
 
 ;;;###autoload
