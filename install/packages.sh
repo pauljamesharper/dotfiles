@@ -14,7 +14,8 @@ installed() { pacman -Q "$1" &>/dev/null; }
 #   hunspell-en_au:     EWS spell-check (ews-hunspell-dictionaries is en_AU)
 #   inkscape:           EWS paperback export: the LaTeX svg package converts SVGs with it
 #   gimp:               image editing
-omarchy-pkg-add stow flatpak proton-vpn-gtk-app syncthing hunspell-en_au inkscape gimp
+#   aria2:              download manager (aria2c)
+omarchy-pkg-add stow flatpak proton-vpn-gtk-app syncthing hunspell-en_au inkscape gimp aria2
 
 # Full TeX Live (texlive-meta is every collection; texlive-lang is the language packs).
 # EWS PDF export needs latex, pdflatex, bibtex, dvipng; the paperback class

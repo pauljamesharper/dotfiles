@@ -28,6 +28,7 @@ git checkout .   # put my versions back over any defaults --adopt pulled in
 | TeX Live (full) | `emacs`: EWS PDF and paperback export | `omarchy pkg add texlive-meta` plus the `texlive-lang` group (several GB) |
 | Inkscape | `emacs`: SVG images in paperback export | `omarchy pkg add inkscape` |
 | GIMP | Image editing | `omarchy pkg add gimp` |
+| aria2 | Downloads (`aria2c`) | `omarchy pkg add aria2` |
 | Superwhisper | `omarchy`: tray panel | `omarchy install dictation superwhisper` |
 | Focus Timer | `omarchy`: bar widget | Flatpak from Flathub (`io.github.focustimerhq.FocusTimer`) |
 | Bazaar | Browsing and installing Flatpaks | Flatpak from Flathub (`io.github.kolunmi.Bazaar`) |
@@ -92,6 +93,8 @@ Breaks take over the screen with Focus Timer's full-screen break overlay (its de
   The first use of the key asks for its passphrase in a dialog that can remember it in the keyring.
 - **Emacs daemon:** after stowing `systemd`, `systemctl --user daemon-reload && systemctl --user reenable --now emacs.service`
   (`reenable` moves the enable link from `default.target` to `graphical-session.target`).
+- **Flatpak auto-updates:** after stowing `systemd`, `systemctl --user daemon-reload && systemctl --user enable --now flatpak-update.timer`
+  (updates user Flatpaks daily and removes unused runtimes; `omarchy update` doesn't touch Flatpaks).
 - **Proton VPN:** in the app's settings, set *Connect at app startup* to **US** and turn on *Start minimized*.
   The app rewrites its own config file, so it isn't stowed.
 - **Emacs:** `omarchy-emacs-setup` writes `omarchy.el`, `shell-bashrc` and `themes/` into `~/.config/emacs`; they're Omarchy-managed, so they aren't stowed.
