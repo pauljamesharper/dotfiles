@@ -30,6 +30,7 @@ git checkout .   # put my versions back over any defaults --adopt pulled in
 | GIMP | Image editing | `omarchy pkg add gimp` |
 | Superwhisper | `omarchy`: tray panel | `omarchy install dictation superwhisper` |
 | Focus Timer | `omarchy`: bar widget | Flatpak from Flathub (`io.github.focustimerhq.FocusTimer`) |
+| Bazaar | Browsing and installing Flatpaks | Flatpak from Flathub (`io.github.kolunmi.Bazaar`) |
 | Claude Code | `omarchy`: default agent | `omarchy install ai cli claude` |
 | Proton VPN | `protonvpn`: autostart | `omarchy pkg add proton-vpn-gtk-app` |
 | Syncthing | `~/Documents` sync (setup below) | `omarchy pkg add syncthing` |

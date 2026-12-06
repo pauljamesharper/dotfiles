@@ -8,7 +8,7 @@ installed() { pacman -Q "$1" &>/dev/null; }
 
 # Arch packages without an Omarchy installer
 #   stow:               links this repo into ~
-#   flatpak:            for Focus Timer (below)
+#   flatpak:            for Focus Timer and Bazaar (below)
 #   proton-vpn-gtk-app: protonvpn autostart
 #   syncthing:          ~/Documents sync with alteredcarbon
 #   hunspell-en_au:     EWS spell-check (ews-hunspell-dictionaries is en_AU)
@@ -50,6 +50,9 @@ omarchy install ai cli agy
 # Focus Timer (omarchy: bar widget), from Flathub
 flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 flatpak install --user --noninteractive flathub io.github.focustimerhq.FocusTimer
+
+# Bazaar: app store for browsing and installing Flatpaks, from Flathub
+flatpak install --user --noninteractive flathub io.github.kolunmi.Bazaar
 
 # Other apps both machines have
 #   gparted:  partition editor
