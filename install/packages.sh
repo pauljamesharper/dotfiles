@@ -61,6 +61,16 @@ flatpak install --user --noninteractive flathub io.github.kolunmi.Bazaar
 #   fwupd:    firmware updates (omarchy update firmware)
 omarchy-pkg-add gparted usbutils fwupd
 
+# KDE Connect: phone pairing, notifications, clipboard and file sharing.
+# ufw blocks it by default: open its ports (1714-1764 TCP/UDP, the KDEConnect
+# app profile the package ships) to the home LAN and Tailscale only.
+# Proton VPN needs nothing extra: its kill switch is a route, not a firewall
+# rule, and the 192.168.1.0/24 route still wins over it, so LAN traffic never
+# enters the tunnel. Re-running skips rules that already exist.
+omarchy-pkg-add kdeconnect
+sudo ufw allow from 192.168.1.0/24 to any app KDEConnect comment kdeconnect-lan
+sudo ufw allow in on tailscale0 to any app KDEConnect comment kdeconnect-tailscale
+
 # Steam, with the graphics drivers for this machine. Only on first install:
 # the installer launches Steam when it's done.
 if ! installed steam; then

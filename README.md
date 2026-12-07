@@ -38,6 +38,7 @@ git checkout .   # put my versions back over any defaults --adopt pulled in
 | Antigravity CLI | Second coding agent | `omarchy install ai cli agy` |
 | Steam | Games | `omarchy install gaming steam` (picks the graphics drivers) |
 | GParted, usbutils, fwupd | Disk partitioning, `lsusb`, firmware updates | `omarchy pkg add gparted usbutils fwupd` |
+| KDE Connect | Phone pairing, notifications, file sharing | `omarchy pkg add kdeconnect`, plus ufw rules (below) |
 
 It also sets the same default apps on every machine: Brave (browser), Alacritty (terminal), Emacs (editor), Superwhisper (dictation) and Nautilus (folders),
 and turns on Omarchy's SSH agent (`gcr-ssh-agent`), turning off OpenSSH's `ssh-agent.socket` if it's on.
@@ -102,4 +103,7 @@ Breaks take over the screen with Focus Timer's full-screen break overlay (its de
 - **Syncthing:** `~/Documents` syncs with `alteredcarbon` (folder ID `documents`). On each machine: `systemctl --user enable --now syncthing.service`,
   then pair the devices and share the folder (`syncthing cli config ...` or the web UI at http://127.0.0.1:8384). The config holds the device keys, so it isn't stowed.
   `~/Documents/.stignore` (not synced, so on both machines) skips Emacs `#auto-save#`, `backup~` and `.#lock` files.
+- **KDE Connect firewall:** `install/packages.sh` opens ports 1714–1764 TCP/UDP (ufw's `KDEConnect` profile) to `192.168.1.0/24` and on `tailscale0`.
+  It works with Proton VPN connected: the kill switch is a route (`pvpnksintrf0`), and the LAN route is more specific, so phone traffic stays off the tunnel.
+  Only broadcasts to `255.255.255.255` go into the tunnel. That doesn't matter: the phone's own broadcasts still reach this machine, and pairing goes over the LAN.
 - **Default apps:** set by `install/packages.sh` with Omarchy's default-app settings (`mimeapps.list` gets rewritten, so it isn't stowed).
