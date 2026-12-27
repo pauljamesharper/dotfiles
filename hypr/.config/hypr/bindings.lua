@@ -53,3 +53,11 @@ o.rebind("SUPER + CTRL + SLASH", "Monitor scaling up", "omarchy-hyprland-monitor
 -- Emacs client on SUPER+SHIFT+N (was: default editor). Opens a frame on the
 -- emacs.service daemon; falls back to a standalone Emacs if it isn't running.
 o.rebind("SUPER + SHIFT + N", "Emacs", "emacsclient -c -a emacs")
+
+-- Native Discord on SUPER+SHIFT+D (focuses existing window if already open;
+-- also overrides Omarchy's conditional Docker TUI binding if lazydocker is installed).
+o.rebind("SUPER + SHIFT + D", "Discord", { launch = "discord", focus = "^discord$" })
+
+-- Native Telegram on SUPER+SHIFT+T (was: Activity, moved to SUPER+SHIFT+ALT+T).
+o.rebind("SUPER + SHIFT + T", "Telegram", { launch = "Telegram", focus = "^(org\\.telegram\\.desktop|TelegramDesktop)$" })
+o.rebind("SUPER + SHIFT + ALT + T", "Activity", { tui = "btop" })

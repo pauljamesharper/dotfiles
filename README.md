@@ -39,6 +39,7 @@ git checkout .   # put my versions back over any defaults --adopt pulled in
 | Steam | Games | `omarchy install gaming steam` (picks the graphics drivers) |
 | GParted, usbutils, fwupd | Disk partitioning, `lsusb`, firmware updates | `omarchy pkg add gparted usbutils fwupd` |
 | KDE Connect | Phone pairing, notifications, file sharing | `omarchy pkg add kdeconnect`, plus ufw rules (below) |
+| Discord, Telegram | `hypr`: `Super + Shift + D`, `Super + Shift + T` | `omarchy pkg add discord telegram-desktop` (removes any Discord web app launcher) |
 
 It also sets the same default apps on every machine: Brave (browser), Alacritty (terminal), Emacs (editor), Superwhisper (dictation) and Nautilus (folders),
 and turns on Omarchy's SSH agent (`gcr-ssh-agent`), turning off OpenSSH's `ssh-agent.socket` if it's on.
@@ -55,7 +56,7 @@ Virtual machines (KVM/QEMU, libvirt, virt-manager; adds me to the `libvirt` and 
 
 | Package | Files | What's changed |
 |---|---|---|
-| `hypr` | `~/.config/hypr/bindings.lua` | Vim-style keys (below), Nautilus as file manager, Emacs on `Super + Shift + N` |
+| `hypr` | `~/.config/hypr/bindings.lua` | Vim-style keys (below), Nautilus as file manager, Emacs on `Super + Shift + N`, Discord on `Super + Shift + D`, Telegram on `Super + Shift + T` |
 | `omarchy` | `~/.config/omarchy/shell.json` | World clock cities (Phnom Penh, LA, NY, London, Dubai), Superwhisper in the tray, Tailscale widget, Focus Timer widget right of the weather |
 | | `~/.config/omarchy/bar/scripts/focustimer` | Script behind the Focus Timer bar widget |
 | | `~/.config/omarchy/defaults/agent` | Default AI agent: `claude` |
@@ -77,6 +78,9 @@ Virtual machines (KVM/QEMU, libvirt, virt-manager; adds me to the `libvirt` and 
 | `Super + Y` / `Super + Alt + Y` | Cycle workspace layout forward / back (was `Super + L`) |
 | `Super + U` | Toggle window split (was `Super + J`) |
 | `Super + Shift + N` | `emacsclient -c` on the Emacs daemon (was the default editor) |
+| `Super + Shift + D` | Native Discord (focus if already open) |
+| `Super + Shift + T` | Native Telegram (focus if already open; Activity moved to `Super + Shift + Alt + T`) |
+| `Super + Shift + Alt + T` | Activity (`btop`, was `Super + Shift + T`) |
 
 ## Focus Timer widget
 

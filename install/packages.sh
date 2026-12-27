@@ -61,6 +61,15 @@ flatpak install --user --noninteractive flathub io.github.kolunmi.Bazaar
 #   fwupd:    firmware updates (omarchy update firmware)
 omarchy-pkg-add gparted usbutils fwupd
 
+# Native Discord and Telegram (hypr: Super + Shift + D, Super + Shift + T).
+# Remove any Discord web app launcher so only the native client appears.
+for desktop in ~/.local/share/applications/[Dd]iscord.desktop; do
+  if [[ -f $desktop ]] && grep -q '^Exec=.*\(omarchy-launch-webapp\|omarchy-webapp-handler\)' "$desktop"; then
+    OMARCHY_REMOVE_NOTIFY=false omarchy webapp remove "$(basename "${desktop%.desktop}")"
+  fi
+done
+omarchy-pkg-add discord telegram-desktop
+
 # KDE Connect: phone pairing, notifications, clipboard and file sharing.
 # ufw blocks it by default: open its ports (1714-1764 TCP/UDP, the KDEConnect
 # app profile the package ships) to the home LAN and Tailscale only.
