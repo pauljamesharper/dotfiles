@@ -40,7 +40,7 @@ git checkout .   # put my versions back over any defaults --adopt pulled in
 | GParted, usbutils, fwupd | Disk partitioning, `lsusb`, firmware updates | `omarchy pkg add gparted usbutils fwupd` |
 | KDE Connect | Phone pairing, notifications, file sharing | `omarchy pkg add kdeconnect`, plus ufw rules (below) |
 | Discord, Telegram | `hypr`: `Super + Shift + D`, `Super + Shift + T` | `omarchy pkg add discord telegram-desktop` (removes any Discord web app launcher) |
-| Extra themes (`matrix`, `giants`, `cyber-steampunk`) | Omarchy theme picker | `omarchy theme install <repo-url>` |
+| Extra themes (`matrix`, `giants`, `cyber-steampunk`, `modus-vivendi`, `modus-operandi`) | Omarchy theme picker | `omarchy theme install <repo-url>` |
 
 It also sets the same default apps on every machine: Brave (browser), Alacritty (terminal), Emacs (editor), Superwhisper (dictation) and Nautilus (folders),
 and turns on Omarchy's SSH agent (`gcr-ssh-agent`), turning off OpenSSH's `ssh-agent.socket` if it's on.

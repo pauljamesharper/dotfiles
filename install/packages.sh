@@ -91,7 +91,9 @@ fi
 for spec in \
   "matrix https://github.com/bjarneo/omarchy-matrix-theme" \
   "giants https://github.com/dhh/omarchy-giants-theme" \
-  "cyber-steampunk https://github.com/vanntastic/omarchy-cyber-steampunk-theme"
+  "cyber-steampunk https://github.com/vanntastic/omarchy-cyber-steampunk-theme" \
+  "modus-vivendi https://github.com/codingquark/omarchy-modus-vivendi-theme" \
+  "modus-operandi https://github.com/codingquark/omarchy-modus-operandi-theme"
 do
   read -r name url <<<"$spec"
   if [[ ! -d ~/.config/omarchy/themes/$name ]]; then
