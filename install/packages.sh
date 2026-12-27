@@ -86,6 +86,19 @@ if ! installed steam; then
   omarchy install gaming steam
 fi
 
+# Extra Omarchy themes. Skip if already installed so re-runs don't re-clone
+# or switch the active theme.
+for spec in \
+  "matrix https://github.com/bjarneo/omarchy-matrix-theme" \
+  "giants https://github.com/dhh/omarchy-giants-theme" \
+  "cyber-steampunk https://github.com/vanntastic/omarchy-cyber-steampunk-theme"
+do
+  read -r name url <<<"$spec"
+  if [[ ! -d ~/.config/omarchy/themes/$name ]]; then
+    omarchy theme install "$url"
+  fi
+done
+
 # Default apps: Brave, Alacritty, Emacs, Superwhisper; Nautilus for folders (above)
 if [[ $(omarchy default browser) != brave ]]; then
   omarchy default browser --install brave
