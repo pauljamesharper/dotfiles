@@ -602,7 +602,14 @@
 
 ;; epub export
 
+;; The MELPA build of ox-epub (2018) is unmaintained and emits compiler
+;; warnings in Emacs 31.  Use the patched copy in lisp/ and let
+;; use-package skip installing or upgrading the package.
+
+(add-to-list 'load-path (expand-file-name "lisp" user-emacs-directory))
+
 (use-package ox-epub
+  :ensure nil
   :demand t
   :init
   (require 'ox-org))

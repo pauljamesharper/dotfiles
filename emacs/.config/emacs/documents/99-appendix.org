@@ -66,6 +66,17 @@ The first part of the configuration checks if the latest version of Emacs is run
   (when (< emacs-major-version 29)
     (error "Emacs Writing Studio requires version 29 or later"))
 #+end_src
+#+begin_src elisp :exports none
+  ;;; OMARCHY INTEGRATION
+
+  ;; Load Omarchy integration (theme syncing, font syncing, file watchers).
+  ;; Remove this line to opt out of Omarchy Emacs integration.
+
+  ;; omarchy.el, shell-bashrc and themes/ are written by omarchy-emacs-setup
+  ;; and are not stowed; :noerror keeps Emacs starting before that has run.
+
+  (load (expand-file-name "omarchy" user-emacs-directory) :noerror)
+#+end_src
 
 ** Emacs packages
 Emacs users have developed and shared thousands of packages with the rest of the community. These packages are written in Emacs Lisp and extend its capabilities. This part of the configuration sets the essential elements to load and install packages from the MELPA archive (=melpa.org=).
@@ -965,8 +976,16 @@ The ox-ePub package exports Org files to the most common e-book format. The ~ox-
 #+begin_src elisp :exports none
   ;; epub export
 #+end_src
+#+begin_src elisp :exports none
+  ;; The MELPA build of ox-epub (2018) is unmaintained and emits compiler
+  ;; warnings in Emacs 31.  Use the patched copy in lisp/ and let
+  ;; use-package skip installing or upgrading the package.
+
+  (add-to-list 'load-path (expand-file-name "lisp" user-emacs-directory))
+#+end_src
 #+begin_src elisp
   (use-package ox-epub
+    :ensure nil
     :demand t
     :init
     (require 'ox-org))

@@ -65,7 +65,7 @@ Virtual machines (KVM/QEMU, libvirt, virt-manager; adds me to the `libvirt` and 
 | `git` | `~/.config/git/config` | Omarchy's git defaults plus my name and email |
 | `bash` | `~/.bashrc` | Omarchy's bashrc plus `SSH_AUTH_SOCK` for Omarchy's `gcr-ssh-agent` |
 | `ssh` | `~/.ssh/config` | `AddKeysToAgent yes`, `alteredcarbon` host (only the config; keys are never in this repo) |
-| `emacs` | `~/.config/emacs/init.el`, `ews.el` (+ EWS manual text in `documents/`, without the book's images) | [Emacs Writing Studio](https://github.com/pprevos/emacs-writing-studio) with Omarchy's theme and font sync loaded first; `C-c w p` (`ews-org-insert-screenshot`) uses Omarchy's region screenshot instead of X11-only `maim` |
+| `emacs` | `~/.config/emacs/init.el`, `ews.el`, `lisp/ox-epub.el` (+ EWS manual text in `documents/`, without the book's images) | [Emacs Writing Studio](https://github.com/pprevos/emacs-writing-studio) with Omarchy's theme and font sync loaded first; `C-c w p` (`ews-org-insert-screenshot`) uses Omarchy's region screenshot instead of X11-only `maim`; loads a patched local `ox-epub.el` (warning-clean on Emacs 31) instead of the unmaintained MELPA package |
 | `systemd` | `~/.config/systemd/user/emacs.service.d/graphical-session.conf` | Emacs daemon starts with the Hyprland session (not at login), so it gets `WAYLAND_DISPLAY` and the session `PATH` |
 | `protonvpn` | `~/.config/autostart/proton.vpn.app.gtk.desktop` | Starts Proton VPN minimized at login |
 
