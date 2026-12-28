@@ -9,7 +9,7 @@ Only files I've changed from Omarchy's defaults live here; everything else stays
 git clone git@github.com:pauljamesharper/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 install/packages.sh   # apps the configs expect (below); safe to re-run
-stow --adopt bash ssh git hypr omarchy protonvpn
+stow --adopt alacritty bash ssh git hypr omarchy protonvpn
 stow --adopt --no-folding emacs     # link only my files; Emacs writes elpa/ etc. into the real ~/.config/emacs
 stow --adopt --no-folding systemd   # systemd ignores a symlinked .d folder
 git checkout .   # put my versions back over any defaults --adopt pulled in
@@ -59,6 +59,7 @@ Virtual machines (KVM/QEMU, libvirt, virt-manager; adds me to the `libvirt` and 
 
 | Package | Files | What's changed |
 |---|---|---|
+| `alacritty` | `~/.config/alacritty/alacritty.toml` | Omarchy's Alacritty defaults with font size set to `11.5` |
 | `hypr` | `~/.config/hypr/bindings.lua`, `~/.config/hypr/input.lua` | Vim-style keys (below), Nautilus as file manager, Emacs on `Super + Shift + N`, Discord on `Super + Shift + D`, Telegram on `Super + Shift + T`; clears Omarchy's `omarchy:shift_caps_compose` XKB option so keyd owns Caps Lock |
 | `omarchy` | `~/.config/omarchy/shell.json` | World clock cities (Phnom Penh, LA, NY, London, Dubai), Superwhisper in the tray, Tailscale widget, Focus Timer widget right of the weather |
 | | `~/.config/omarchy/bar/scripts/focustimer` | Script behind the Focus Timer bar widget |
