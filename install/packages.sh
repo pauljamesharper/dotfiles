@@ -5,6 +5,7 @@
 set -euo pipefail
 
 installed() { pacman -Q "$1" &>/dev/null; }
+script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 
 # Arch packages without an Omarchy installer
 #   stow:               links this repo into ~
@@ -61,6 +62,14 @@ flatpak install --user --noninteractive flathub io.github.kolunmi.Bazaar
 #   usbutils: lsusb
 #   fwupd:    firmware updates (omarchy update firmware)
 omarchy-pkg-add gparted usbutils fwupd
+
+# Caps Lock: tap = Escape, hold = Control via keyd.
+# hypr/input.lua clears Omarchy's shift_caps_compose XKB option so keyd sees
+# the raw key. keyd does not own /etc/keyd/default.conf, so updates leave it.
+omarchy-pkg-add keyd
+sudo install -Dm0644 "$script_dir/keyd.conf" /etc/keyd/default.conf
+sudo systemctl enable --now keyd
+sudo systemctl restart keyd
 
 # Native Discord and Telegram (hypr: Super + Shift + D, Super + Shift + T).
 # Remove any Discord web app launcher so only the native client appears.

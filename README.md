@@ -22,6 +22,7 @@ git checkout .   # put my versions back over any defaults --adopt pulled in
 | App | Needed by | Installed with |
 |---|---|---|
 | GNU Stow | Linking this repo into `~` | `omarchy pkg add stow` |
+| keyd | Caps Lock tap = Escape, hold = Control | `omarchy pkg add keyd`, plus `/etc/keyd/default.conf` from `install/keyd.conf` |
 | Nautilus | `hypr`: `Super + Shift + F` | `omarchy pkg add nautilus`, after dropping Folio |
 | Emacs | `hypr`: `Super + Shift + N`, `emacs`, `systemd` | `omarchy install editor emacs` |
 | Hunspell `en_AU` | `emacs`: EWS spell-check | `omarchy pkg add hunspell-en_au` |
@@ -58,7 +59,7 @@ Virtual machines (KVM/QEMU, libvirt, virt-manager; adds me to the `libvirt` and 
 
 | Package | Files | What's changed |
 |---|---|---|
-| `hypr` | `~/.config/hypr/bindings.lua` | Vim-style keys (below), Nautilus as file manager, Emacs on `Super + Shift + N`, Discord on `Super + Shift + D`, Telegram on `Super + Shift + T` |
+| `hypr` | `~/.config/hypr/bindings.lua`, `~/.config/hypr/input.lua` | Vim-style keys (below), Nautilus as file manager, Emacs on `Super + Shift + N`, Discord on `Super + Shift + D`, Telegram on `Super + Shift + T`; clears Omarchy's `omarchy:shift_caps_compose` XKB option so keyd owns Caps Lock |
 | `omarchy` | `~/.config/omarchy/shell.json` | World clock cities (Phnom Penh, LA, NY, London, Dubai), Superwhisper in the tray, Tailscale widget, Focus Timer widget right of the weather |
 | | `~/.config/omarchy/bar/scripts/focustimer` | Script behind the Focus Timer bar widget |
 | | `~/.config/omarchy/defaults/agent` | Default AI agent: `claude` |
@@ -73,6 +74,7 @@ Virtual machines (KVM/QEMU, libvirt, virt-manager; adds me to the `libvirt` and 
 
 | Key | Action |
 |---|---|
+| `Caps Lock` tap / hold | `Escape` / `Control` (via keyd) |
 | `Super + H/J/K/L` | Focus window left / down / up / right |
 | `Super + Shift + H/J/K/L` | Swap window left / down / up / right |
 | `Super + /` | Keybindings cheatsheet (was `Super + K`) |
