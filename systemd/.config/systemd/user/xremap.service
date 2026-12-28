@@ -1,0 +1,12 @@
+[Unit]
+Description=xremap key remapper (Emacs keys in Brave)
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/xremap --desktop hypr --device "keyd virtual keyboard" --watch=config,device --no-window-logging %h/.config/xremap/config.yml
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

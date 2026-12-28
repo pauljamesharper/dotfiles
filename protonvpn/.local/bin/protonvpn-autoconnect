@@ -1,0 +1,27 @@
+#!/bin/bash
+set -euo pipefail
+
+# Wait up to 30s for the Secret Service (gnome-keyring) so protonvpn can read credentials.
+for _ in $(seq 60); do
+  busctl --user status org.freedesktop.secrets >/dev/null 2>&1 && break
+  sleep 0.5
+done
+
+# Wait up to 60s for NetworkManager to bring up a connection.
+nm-online -q -t 60 || true
+
+# Skip if already connected.
+if /usr/bin/protonvpn status 2>/dev/null | grep -qiE 'status:\s*connected|connected to'; then
+  exit 0
+fi
+
+# Retry a few times in case DNS or Proton's API isn't ready immediately after Wi-Fi connects.
+for attempt in 1 2 3; do
+  if /usr/bin/protonvpn connect --country US; then
+    exit 0
+  fi
+  echo "protonvpn connect attempt $attempt failed, retrying in 5s..." >&2
+  sleep 5
+done
+
+exit 1

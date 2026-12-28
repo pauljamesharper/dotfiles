@@ -1,0 +1,11 @@
+[Unit]
+Description=Connect Proton VPN (US) at login
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/protonvpn-autoconnect
+TimeoutStartSec=150
+
+[Install]
+WantedBy=graphical-session.target

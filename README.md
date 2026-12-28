@@ -9,7 +9,7 @@ Only files I've changed from Omarchy's defaults live here; everything else stays
 git clone git@github.com:pauljamesharper/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 install/packages.sh   # apps the configs expect (below); safe to re-run
-stow --adopt alacritty bash ssh git hypr omarchy protonvpn
+stow --adopt alacritty bash ssh git hypr omarchy protonvpn xremap
 stow --adopt --no-folding emacs     # link only my files; Emacs writes elpa/ etc. into the real ~/.config/emacs
 stow --adopt --no-folding systemd   # systemd ignores a symlinked .d folder
 git checkout .   # put my versions back over any defaults --adopt pulled in
@@ -23,6 +23,7 @@ git checkout .   # put my versions back over any defaults --adopt pulled in
 |---|---|---|
 | GNU Stow | Linking this repo into `~` | `omarchy pkg add stow` |
 | keyd | Caps Lock tap = Escape, hold = Control | `omarchy pkg add keyd`, plus `/etc/keyd/default.conf` from `install/keyd.conf` |
+| xremap | Emacs keybindings in Brave & Brave web apps (chained after `keyd`) | `omarchy pkg aur add xremap-hypr-bin`, plus `/etc/udev/rules.d/99-xremap.rules` and `input` group |
 | Nautilus | `hypr`: `Super + Shift + F` | `omarchy pkg add nautilus`, after dropping Folio |
 | Emacs | `hypr`: `Super + Shift + N`, `emacs`, `systemd` | `omarchy install editor emacs` |
 | Hunspell `en_AU` | `emacs`: EWS spell-check | `omarchy pkg add hunspell-en_au` |
@@ -35,7 +36,7 @@ git checkout .   # put my versions back over any defaults --adopt pulled in
 | Focus Timer | `omarchy`: bar widget | Flatpak from Flathub (`io.github.focustimerhq.FocusTimer`) |
 | Bazaar | Browsing and installing Flatpaks | Flatpak from Flathub (`io.github.kolunmi.Bazaar`) |
 | Claude Code | `omarchy`: default agent | `omarchy install ai cli claude` |
-| Proton VPN | `protonvpn`: autostart | `omarchy pkg add proton-vpn-gtk-app` |
+| Proton VPN | `protonvpn`, `systemd`: auto-connects to US at login via CLI | `omarchy pkg add proton-vpn-cli proton-vpn-gtk-app` |
 | Syncthing | `~/Documents` sync (setup below) | `omarchy pkg add syncthing` |
 | Antigravity CLI | Second coding agent | `omarchy install ai cli agy` |
 | Steam | Games | `omarchy install gaming steam` (picks the graphics drivers) |
@@ -67,9 +68,10 @@ Virtual machines (KVM/QEMU, libvirt, virt-manager; adds me to the `libvirt` and 
 | `git` | `~/.config/git/config` | Omarchy's git defaults plus my name and email |
 | `bash` | `~/.bashrc` | Omarchy's bashrc plus `SSH_AUTH_SOCK` for Omarchy's `gcr-ssh-agent` |
 | `ssh` | `~/.ssh/config` | `AddKeysToAgent yes`, `alteredcarbon` host (only the config; keys are never in this repo) |
-| `emacs` | `~/.config/emacs/init.el`, `ews.el`, `lisp/ox-epub.el` (+ EWS manual text in `documents/`, without the book's images) | [Emacs Writing Studio](https://github.com/pprevos/emacs-writing-studio) with Omarchy's theme and font sync loaded first; `C-c w p` (`ews-org-insert-screenshot`) uses Omarchy's region screenshot instead of X11-only `maim`; loads a patched local `ox-epub.el` (warning-clean on Emacs 31) instead of the unmaintained MELPA package |
-| `systemd` | `~/.config/systemd/user/emacs.service.d/graphical-session.conf` | Emacs daemon starts with the Hyprland session (not at login), so it gets `WAYLAND_DISPLAY` and the session `PATH` |
-| `protonvpn` | `~/.config/autostart/proton.vpn.app.gtk.desktop` | Starts Proton VPN minimized at login |
+| `emacs` | `~/.config/emacs/init.el`, `ews.el`, `lisp/ox-epub.el` (+ EWS manual text in `documents/`, without the book's images) | [Emacs Writing Studio](https://github.com/pprevos/emacs-writing-studio) with Omarchy's theme and font sync loaded first; `C-c w p` (`ews-org-insert-screenshot`) uses Omarchy's region screenshot instead of X11-only `maim`; loads a patched local `ox-epub.el` (warning-clean on Emacs 31) instead of the unmaintained MELPA package; starts `atomic-chrome` for editing Brave text fields via GhostText |
+| `xremap` | `~/.config/xremap/config.yml` | Emacs navigation, mark/region (`C-Space`), editing, and `C-x` tab chords scoped to Brave and Brave web apps (`/^brave/`) |
+| `systemd` | `~/.config/systemd/user/emacs.service.d/graphical-session.conf`, `xremap.service`, `protonvpn.service`, `flatpak-update.{service,timer}` | Emacs daemon, `xremap`, and Proton VPN CLI auto-connect start with the Hyprland session (`graphical-session.target`); daily Flatpak auto-updates |
+| `protonvpn` | `~/.local/bin/protonvpn-autoconnect` | Waits for keyring & network and runs `protonvpn connect --country US` |
 
 ## Keybindings
 
@@ -103,10 +105,10 @@ Breaks take over the screen with Focus Timer's full-screen break overlay (its de
   The first use of the key asks for its passphrase in a dialog that can remember it in the keyring.
 - **Emacs daemon:** after stowing `systemd`, `systemctl --user daemon-reload && systemctl --user reenable --now emacs.service`
   (`reenable` moves the enable link from `default.target` to `graphical-session.target`).
+- **xremap (Emacs keys in Brave):** log out and back in once after `install/packages.sh` so the `input` group takes effect, then `systemctl --user daemon-reload && systemctl --user enable --now xremap.service`. In Brave, install **Vimium** (for `f`/`F`/`yf` link hints) and **GhostText** (connects to `atomic-chrome` on port `4001` to edit text fields in Emacs).
 - **Flatpak auto-updates:** after stowing `systemd`, `systemctl --user daemon-reload && systemctl --user enable --now flatpak-update.timer`
   (updates user Flatpaks daily and removes unused runtimes; `omarchy update` doesn't touch Flatpaks).
-- **Proton VPN:** in the app's settings, set *Connect at app startup* to **US** and turn on *Start minimized*.
-  The app rewrites its own config file, so it isn't stowed.
+- **Proton VPN:** sign in once with `protonvpn signin`, then after stowing `protonvpn` and `systemd`: `systemctl --user daemon-reload && systemctl --user enable --now protonvpn.service`.
 - **Emacs:** `omarchy-emacs-setup` writes `omarchy.el`, `shell-bashrc` and `themes/` into `~/.config/emacs`; they're Omarchy-managed, so they aren't stowed.
   First launch installs the EWS packages from MELPA, so give it a minute.
 - **Syncthing:** `~/Documents` syncs with `alteredcarbon` (folder ID `documents`). On each machine: `systemctl --user enable --now syncthing.service`,

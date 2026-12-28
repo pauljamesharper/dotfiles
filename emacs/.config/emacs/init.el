@@ -588,6 +588,16 @@
 (use-package fountain-mode)
 (use-package markdown-mode)
 
+;; Edit browser text fields in Emacs via the GhostText extension
+
+(use-package atomic-chrome
+  :demand t
+  :custom
+  (atomic-chrome-default-major-mode 'markdown-mode)
+  (atomic-chrome-buffer-open-style 'frame)
+  :config
+  (atomic-chrome-start-server))
+
 ;; PUBLICATION
 
 ;; Generic Org Export Settings

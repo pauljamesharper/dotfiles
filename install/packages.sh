@@ -10,14 +10,13 @@ script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 # Arch packages without an Omarchy installer
 #   stow:               links this repo into ~
 #   flatpak:            for Focus Timer and Bazaar (below)
-#   proton-vpn-gtk-app: protonvpn autostart
 #   syncthing:          ~/Documents sync with alteredcarbon
 #   hunspell-en_au:     EWS spell-check (ews-hunspell-dictionaries is en_AU)
 #   inkscape:           EWS paperback export: the LaTeX svg package converts SVGs with it
 #   gimp:               image editing
 #   aria2:              download manager (aria2c)
 #   transmission-gtk:   BitTorrent client
-omarchy-pkg-add stow flatpak proton-vpn-gtk-app syncthing hunspell-en_au inkscape gimp aria2 transmission-gtk
+omarchy-pkg-add stow flatpak syncthing hunspell-en_au inkscape gimp aria2 transmission-gtk
 
 # Full TeX Live (texlive-meta is every collection; texlive-lang is the language packs).
 # EWS PDF export needs latex, pdflatex, bibtex, dvipng; the paperback class
@@ -70,6 +69,25 @@ omarchy-pkg-add keyd
 sudo install -Dm0644 "$script_dir/keyd.conf" /etc/keyd/default.conf
 sudo systemctl enable --now keyd
 sudo systemctl restart keyd
+
+# Emacs keybindings in Brave (and Brave web apps) via xremap, chained after
+# keyd's virtual keyboard. Runs as systemd/xremap.service after re-login.
+omarchy-pkg-aur-add xremap-hypr-bin
+sudo install -Dm0644 "$script_dir/xremap.rules" /etc/udev/rules.d/99-xremap.rules
+sudo udevadm control --reload-rules
+sudo udevadm trigger --sysname-match=uinput
+sudo usermod -aG input "$USER"
+
+# Proton VPN: CLI auto-connects to US at login via systemd/protonvpn.service.
+# Ensure the daemon is enabled, remove any old GUI autostart entry, and enable
+# the user service if systemd dotfiles are already stowed.
+omarchy-pkg-add proton-vpn-cli proton-vpn-gtk-app
+sudo systemctl enable --now proton.VPN.service
+rm -f ~/.config/autostart/proton.vpn.app.gtk.desktop
+if [[ -f ~/.config/systemd/user/protonvpn.service ]]; then
+  systemctl --user daemon-reload
+  systemctl --user enable protonvpn.service
+fi
 
 # Native Discord and Telegram (hypr: Super + Shift + D, Super + Shift + T).
 # Remove any Discord web app launcher so only the native client appears.

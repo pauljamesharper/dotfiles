@@ -951,6 +951,20 @@ Org is fantastic, but it is not the only text mode useful for authors. EWS insta
   (use-package markdown-mode)
 #+end_src
 
+Edit browser text fields in Emacs using the GhostText extension with ~atomic-chrome~.
+
+#+begin_src elisp
+  ;; Edit browser text fields in Emacs via the GhostText extension
+
+  (use-package atomic-chrome
+    :demand t
+    :custom
+    (atomic-chrome-default-major-mode 'markdown-mode)
+    (atomic-chrome-buffer-open-style 'frame)
+    :config
+    (atomic-chrome-start-server))
+#+end_src
+
 * Publication
 ** Basic settings
 This snippet sets some basic export settings for org mode. You can either set  these as variable to apply them to all files by default, or insert them as keywords in your front matter.  The timestamp for exporting files is set to the European date format of day, month, and year. If you publish for American audiences, perhaps you like to modify the ~org-export-date-timestamp-format~ to ="%B %e %Y"=. These letters stand for the full name of the month, the day number without leading zero, and the year in four digits. See the documentation of the ~format-time-string~ function for details on how to format dates in other methods. Read the Export Settings section in to Org manual for a detailed description of the possible configurations.

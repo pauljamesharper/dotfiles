@@ -1,0 +1,60 @@
+# Emacs keybindings in Brave (and Brave-backed Omarchy web apps).
+# Runs chained after keyd (`--device "keyd virtual keyboard"`) so Caps Lock
+# hold = Control works transparently with all bindings below.
+keymap:
+  - name: Emacs keys in Brave
+    application:
+      only: /^brave/
+    exact_match: true
+    remap:
+      # Mark / region (C-Space, then move, then C-w / M-w)
+      C-space: { set_mark: true }
+
+      # Cursor & page navigation (respects active mark)
+      C-b: { with_mark: left }
+      C-f: { with_mark: right }
+      C-p: { with_mark: up }
+      C-n: { with_mark: down }
+      C-a: { with_mark: home }
+      C-e: { with_mark: end }
+      M-b: { with_mark: C-left }
+      M-f: { with_mark: C-right }
+      C-v: { with_mark: pagedown }
+      M-v: { with_mark: pageup }
+      M-Shift-comma: { with_mark: C-home }
+      M-Shift-dot: { with_mark: C-end }
+
+      # Editing & kill/yank
+      C-d: [delete, { set_mark: false }]
+      M-d: [C-delete, { set_mark: false }]
+      M-backspace: [C-backspace, { set_mark: false }]
+      C-k: [Shift-end, C-x, { set_mark: false }]
+      C-w: [C-x, { set_mark: false }]
+      M-w: [C-c, { set_mark: false }]
+      C-y: [C-v, { set_mark: false }]
+      C-slash: [C-z, { set_mark: false }]
+
+      # Search & cancel
+      C-s: [C-f, { set_mark: false }]
+      C-g: [esc, { set_mark: false }]
+
+      # C-x prefix (works even on brave://, PDFs, and mtab where Vimium cannot run)
+      C-x:
+        remap:
+          # Close tab
+          k: [C-w, { set_mark: false }]
+          # Reopen closed tab
+          u: [C-Shift-t, { set_mark: false }]
+          # New tab
+          C-f: [C-t, { set_mark: false }]
+          # Switch tab (Brave native Tab Search)
+          b: [C-Shift-a, { set_mark: false }]
+          # Save page
+          C-s: [C-s, { set_mark: false }]
+          # Select all (mark-whole-buffer)
+          h: [C-a, { set_mark: false }]
+          # Link hints (handled by Vimium on normal pages)
+          f: [f, { set_mark: false }]
+          Shift-f: [Shift-f, { set_mark: false }]
+          # Cancel C-x prefix
+          C-g: { set_mark: false }

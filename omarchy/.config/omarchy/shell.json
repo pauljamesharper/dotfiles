@@ -77,6 +77,9 @@
           "id": "omarchy.tray"
         },
         {
+          "id": "io.github.moorgv.protonvpn"
+        },
+        {
           "id": "omarchy.tailscale"
         },
         {
@@ -96,6 +99,9 @@
         },
         {
           "id": "omarchy.monitor"
+        },
+        {
+          "id": "pharper.screenshot"
         },
         {
           "id": "omarchy.power"
