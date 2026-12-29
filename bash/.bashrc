@@ -14,3 +14,6 @@ source "$OMARCHY_PATH/default/bash/rc"
 # alias p='python'
 # Omarchy's SSH agent (gcr-ssh-agent; install/packages.sh turns it on)
 export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/gcr/ssh"
+
+# Match the Omarchy Proton VPN bar plugin (avoids GNOME Keyring prompts on auto-login)
+export PROTON_LOADER_OVERRIDES="keyring=json"

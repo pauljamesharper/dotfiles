@@ -1,11 +1,14 @@
 #!/bin/bash
 set -euo pipefail
 
-# Wait up to 30s for the Secret Service (gnome-keyring) so protonvpn can read credentials.
-for _ in $(seq 60); do
-  busctl --user status org.freedesktop.secrets >/dev/null 2>&1 && break
-  sleep 0.5
-done
+# Match the Omarchy Proton VPN bar plugin (uses ~/.config/Proton JSON files
+# instead of GNOME Keyring, which stays locked on greetd auto-login).
+export PROTON_LOADER_OVERRIDES="keyring=json"
+
+# Nothing to do on snapshots or machines without proton-vpn-cli installed.
+[[ -x /usr/bin/protonvpn ]] || exit 0
+
+install -d -m 700 "$HOME/.config/Proton"
 
 # Wait up to 60s for NetworkManager to bring up a connection.
 nm-online -q -t 60 || true
@@ -17,7 +20,13 @@ fi
 
 # Retry a few times in case DNS or Proton's API isn't ready immediately after Wi-Fi connects.
 for attempt in 1 2 3; do
-  if /usr/bin/protonvpn connect --country US; then
+  if output=$(/usr/bin/protonvpn connect --country US 2>&1); then
+    printf '%s\n' "$output"
+    exit 0
+  fi
+  printf '%s\n' "$output" >&2
+  if grep -qi 'Authentication required' <<<"$output"; then
+    echo "Not signed in to Proton VPN JSON keyring; run 'protonvpn signin <user>'." >&2
     exit 0
   fi
   echo "protonvpn connect attempt $attempt failed, retrying in 5s..." >&2
