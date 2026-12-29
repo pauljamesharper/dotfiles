@@ -32,6 +32,8 @@ git checkout .   # put my versions back over any defaults --adopt pulled in
 | GIMP | Image editing | `omarchy pkg add gimp` |
 | aria2 | Downloads (`aria2c`) | `omarchy pkg add aria2` |
 | Transmission | BitTorrent client | `omarchy pkg add transmission-gtk` |
+| mpv | Media player (also Anki audio playback) | `omarchy pkg add mpv` |
+| Anki | Spaced repetition flashcards | `omarchy pkg add anki` |
 | Superwhisper | `omarchy`: tray panel | `omarchy install dictation superwhisper` |
 | Focus Timer | `omarchy`: bar widget | Flatpak from Flathub (`io.github.focustimerhq.FocusTimer`) |
 | Bazaar | Browsing and installing Flatpaks | Flatpak from Flathub (`io.github.kolunmi.Bazaar`) |

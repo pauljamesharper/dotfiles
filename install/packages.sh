@@ -16,7 +16,9 @@ script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 #   gimp:               image editing
 #   aria2:              download manager (aria2c)
 #   transmission-gtk:   BitTorrent client
-omarchy-pkg-add stow flatpak syncthing hunspell-en_au inkscape gimp aria2 transmission-gtk
+#   mpv:                media player (also Anki audio playback)
+#   anki:               spaced repetition flashcards
+omarchy-pkg-add stow flatpak syncthing hunspell-en_au inkscape gimp aria2 transmission-gtk mpv anki
 
 # Full TeX Live (texlive-meta is every collection; texlive-lang is the language packs).
 # EWS PDF export needs latex, pdflatex, bibtex, dvipng; the paperback class
