@@ -81,7 +81,9 @@
    "dvipng"
    "latex"
    "hunspell"
-   "git"))
+   "git"
+   "khal"
+   "vdirsyncer"))
 
 ;;; LOOK AND FEEL
 
@@ -183,6 +185,7 @@
   (which-key-sort-order 'which-key-description-order)
   :init
   (which-key-add-key-based-replacements
+    "C-c k"   "Calendar (Khalel)"
     "C-c w"   "Emacs Writing Studio"
     "C-c w b" "Bibliographic"
     "C-c w d" "Denote"
@@ -692,6 +695,31 @@
        (todo "WAIT" ((org-agenda-overriding-header "Waiting:")))))))
   :bind
   (("C-c a" . org-agenda)))
+
+;; Calendar integration with khal and vdirsyncer
+
+(use-package khalel
+  :after org
+  :demand t
+  :custom
+  (khalel-khal-command "khal")
+  (khalel-vdirsyncer-command "vdirsyncer")
+  (khalel-import-org-file (expand-file-name "~/Documents/notes/calendar.org"))
+  (khalel-import-org-file-confirm-overwrite nil)
+  (khalel-import-start-date "today")
+  (khalel-import-end-date "+90d")
+  (khalel-capture-key "e")
+  :config
+  (khalel-add-capture-template)
+  (with-eval-after-load 'org-agenda
+    (when (listp org-agenda-files)
+      (add-to-list 'org-agenda-files khalel-import-org-file)))
+  :bind
+  (("C-c k s" . khalel-run-vdirsyncer)
+   ("C-c k i" . khalel-import-events)
+   ("C-c k e" . khalel-edit-calendar-event)
+   ("C-c k x" . khalel-export-org-subtree-to-calendar)
+   ("C-c k r" . khalel-refresh-khal-calendar-list)))
 
 ;; FILE MANAGEMENT
 

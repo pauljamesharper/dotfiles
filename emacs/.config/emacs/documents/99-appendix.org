@@ -143,7 +143,9 @@ This function checks whether all these packages are available on your system. Fo
        "dvipng"
        "latex"
        "hunspell"
-       "git"))
+       "git"
+       "khal"
+       "vdirsyncer"))
 #+end_src
 
 ** Look and feel
@@ -317,6 +319,7 @@ Due to the naming conventions in Emacs, most functions start with the package na
     (which-key-sort-order 'which-key-description-order)
     :init
     (which-key-add-key-based-replacements
+      "C-c k"   "Calendar (Khalel)"
       "C-c w"   "Emacs Writing Studio"
       "C-c w b" "Bibliographic"
       "C-c w d" "Denote"
@@ -1092,6 +1095,36 @@ The ~org-agenda-custom-commands~ variable provides a highly flexible system for 
          (todo "WAIT" ((org-agenda-overriding-header "Waiting:")))))))
     :bind
     (("C-c a" . org-agenda)))
+#+end_src
+
+Integrate local =khal= calendars and =vdirsyncer= synchronization with Org mode and Org Agenda using ~khalel~.
+
+#+begin_src elisp :exports none
+  ;; Calendar integration with khal and vdirsyncer
+#+end_src
+#+begin_src elisp
+  (use-package khalel
+    :after org
+    :demand t
+    :custom
+    (khalel-khal-command "khal")
+    (khalel-vdirsyncer-command "vdirsyncer")
+    (khalel-import-org-file (expand-file-name "~/Documents/notes/calendar.org"))
+    (khalel-import-org-file-confirm-overwrite nil)
+    (khalel-import-start-date "today")
+    (khalel-import-end-date "+90d")
+    (khalel-capture-key "e")
+    :config
+    (khalel-add-capture-template)
+    (with-eval-after-load 'org-agenda
+      (when (listp org-agenda-files)
+        (add-to-list 'org-agenda-files khalel-import-org-file)))
+    :bind
+    (("C-c k s" . khalel-run-vdirsyncer)
+     ("C-c k i" . khalel-import-events)
+     ("C-c k e" . khalel-edit-calendar-event)
+     ("C-c k x" . khalel-export-org-subtree-to-calendar)
+     ("C-c k r" . khalel-refresh-khal-calendar-list)))
 #+end_src
 
 ** Manage files
