@@ -45,6 +45,7 @@ git checkout .   # put my versions back over any defaults --adopt pulled in
 | Steam | Games | `omarchy install gaming steam` (picks the graphics drivers) |
 | GParted, usbutils, fwupd | Disk partitioning, `lsusb`, firmware updates | `omarchy pkg add gparted usbutils fwupd` |
 | KDE Connect | Phone pairing, notifications, file sharing | `omarchy pkg add kdeconnect`, plus ufw rules (below) |
+| EteSync-DAV | Local CalDAV/CardDAV bridge for EteSync | GitHub release binary to `/usr/local/bin/etesync-dav`, plus `/usr/lib/systemd/user/etesync-dav.service` from `install/etesync-dav.service` |
 | Discord, Telegram | `hypr`: `Super + Shift + D`, `Super + Shift + T` | `omarchy pkg add discord telegram-desktop` (removes any Discord web app launcher) |
 | Extra themes (`matrix`, `giants`, `cyber-steampunk`, `modus-vivendi`, `modus-operandi`) | Omarchy theme picker | `omarchy theme install <repo-url>` |
 
@@ -113,6 +114,7 @@ Breaks take over the screen with Focus Timer's full-screen break overlay (its de
 - **Flatpak auto-updates:** after stowing `systemd`, `systemctl --user daemon-reload && systemctl --user enable --now flatpak-update.timer`
   (updates user Flatpaks daily and removes unused runtimes; `omarchy update` doesn't touch Flatpaks).
 - **Proton VPN:** sign in once with `protonvpn signin`, then after stowing `protonvpn` and `systemd`: `systemctl --user daemon-reload && systemctl --user enable --now protonvpn.service`.
+- **EteSync-DAV:** installed and started as a user service by `install/packages.sh`. After running the script, open `http://localhost:37358/.web/login/` to sign in and generate the local CalDAV/CardDAV password for clients.
 - **Emacs:** `omarchy-emacs-setup` writes `omarchy.el`, `shell-bashrc` and `themes/` into `~/.config/emacs`; they're Omarchy-managed, so they aren't stowed.
   First launch installs the EWS packages from MELPA, so give it a minute.
 - **Syncthing:** `~/Documents` syncs with `alteredcarbon` (folder ID `documents`). On each machine: `systemctl --user enable --now syncthing.service`,
