@@ -45,7 +45,7 @@ git checkout .   # put my versions back over any defaults --adopt pulled in
 | Steam | Games | `omarchy install gaming steam` (picks the graphics drivers) |
 | GParted, usbutils, fwupd | Disk partitioning, `lsusb`, firmware updates | `omarchy pkg add gparted usbutils fwupd` |
 | KDE Connect | Phone pairing, notifications, file sharing | `omarchy pkg add kdeconnect`, plus ufw rules (below) |
-| EteSync-DAV | Local CalDAV/CardDAV bridge for EteSync | GitHub release binary to `/usr/local/bin/etesync-dav`, plus `/usr/lib/systemd/user/etesync-dav.service` from `install/etesync-dav.service` |
+| EteSync-DAV | `systemd`: local CalDAV/CardDAV bridge for EteSync | GitHub release binary to `/usr/local/bin/etesync-dav` |
 | Discord, Telegram | `hypr`: `Super + Shift + D`, `Super + Shift + T` | `omarchy pkg add discord telegram-desktop` (removes any Discord web app launcher) |
 | Extra themes (`matrix`, `giants`, `cyber-steampunk`, `modus-vivendi`, `modus-operandi`) | Omarchy theme picker | `omarchy theme install <repo-url>` |
 
@@ -75,7 +75,7 @@ Virtual machines (KVM/QEMU, libvirt, virt-manager; adds me to the `libvirt` and 
 | `ssh` | `~/.ssh/config` | `AddKeysToAgent yes`, `alteredcarbon` host (only the config; keys are never in this repo) |
 | `emacs` | `~/.config/emacs/init.el`, `ews.el`, `lisp/ox-epub.el` (+ EWS manual text in `documents/`, without the book's images) | [Emacs Writing Studio](https://github.com/pprevos/emacs-writing-studio) with Omarchy's theme and font sync loaded first; `C-c w p` (`ews-org-insert-screenshot`) uses Omarchy's region screenshot instead of X11-only `maim`; loads a patched local `ox-epub.el` (warning-clean on Emacs 31) instead of the unmaintained MELPA package; starts `atomic-chrome` for editing Brave text fields via GhostText |
 | `xremap` | `~/.config/xremap/config.yml` | Emacs navigation, mark/region (`C-Space`), editing, and `C-x` tab chords scoped to Brave and Brave web apps (`/^brave/`) |
-| `systemd` | `~/.config/systemd/user/emacs.service.d/graphical-session.conf`, `xremap.service`, `protonvpn.service`, `flatpak-update.{service,timer}` | Emacs daemon, `xremap`, and Proton VPN CLI auto-connect start with the Hyprland session (`graphical-session.target`); daily Flatpak auto-updates |
+| `systemd` | `~/.config/systemd/user/emacs.service.d/graphical-session.conf`, `xremap.service`, `protonvpn.service`, `etesync-dav.service`, `flatpak-update.{service,timer}` | Emacs daemon, `xremap`, and Proton VPN CLI auto-connect start with the Hyprland session (`graphical-session.target`); `etesync-dav` starts with `default.target`; daily Flatpak auto-updates |
 | `protonvpn` | `~/.local/bin/protonvpn-autoconnect` | Waits for keyring & network and runs `protonvpn connect --country US` |
 
 ## Keybindings
@@ -114,7 +114,7 @@ Breaks take over the screen with Focus Timer's full-screen break overlay (its de
 - **Flatpak auto-updates:** after stowing `systemd`, `systemctl --user daemon-reload && systemctl --user enable --now flatpak-update.timer`
   (updates user Flatpaks daily and removes unused runtimes; `omarchy update` doesn't touch Flatpaks).
 - **Proton VPN:** sign in once with `protonvpn signin`, then after stowing `protonvpn` and `systemd`: `systemctl --user daemon-reload && systemctl --user enable --now protonvpn.service`.
-- **EteSync-DAV:** installed and started as a user service by `install/packages.sh`. After running the script, open `http://localhost:37358/.web/login/` to sign in and generate the local CalDAV/CardDAV password for clients.
+- **EteSync-DAV:** after `install/packages.sh` and stowing `systemd`, `systemctl --user daemon-reload && systemctl --user enable --now etesync-dav.service` (also enabled automatically if `systemd` is already stowed when running `install/packages.sh`), then open `http://localhost:37358/.web/login/` to sign in.
 - **Emacs:** `omarchy-emacs-setup` writes `omarchy.el`, `shell-bashrc` and `themes/` into `~/.config/emacs`; they're Omarchy-managed, so they aren't stowed.
   First launch installs the EWS packages from MELPA, so give it a minute.
 - **Syncthing:** `~/Documents` syncs with `alteredcarbon` (folder ID `documents`). On each machine: `systemctl --user enable --now syncthing.service`,

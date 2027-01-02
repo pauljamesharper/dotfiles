@@ -114,8 +114,9 @@ sudo ufw allow from 192.168.1.0/24 to any app KDEConnect comment kdeconnect-lan
 sudo ufw allow in on tailscale0 to any app KDEConnect comment kdeconnect-tailscale
 
 # EteSync-DAV: local CalDAV/CardDAV bridge for EteSync (http://localhost:37358).
-# Downloads the prebuilt binary from GitHub Releases and enables its systemd user
-# service per https://github.com/etesync/etesync-dav/wiki/Installing-EteSync-DAV-on-Linux.
+# Downloads the prebuilt binary from GitHub Releases per
+# https://github.com/etesync/etesync-dav/wiki/Installing-EteSync-DAV-on-Linux.
+# Runs via systemd/etesync-dav.service; enable and start if systemd is stowed.
 if [[ ! -x /usr/local/bin/etesync-dav ]]; then
   case "$(uname -m)" in
     x86_64)  etesync_arch=amd64 ;;
@@ -130,9 +131,10 @@ if [[ ! -x /usr/local/bin/etesync-dav ]]; then
     sudo install -Dm0755 "$tmp" /usr/local/bin/etesync-dav
   )
 fi
-sudo install -Dm0644 "$script_dir/etesync-dav.service" /usr/lib/systemd/user/etesync-dav.service
-systemctl --user daemon-reload
-systemctl --user enable --now etesync-dav.service
+if [[ -f ~/.config/systemd/user/etesync-dav.service ]]; then
+  systemctl --user daemon-reload
+  systemctl --user enable --now etesync-dav.service
+fi
 
 # Steam, with the graphics drivers for this machine. Only on first install:
 # the installer launches Steam when it's done.
