@@ -37,6 +37,7 @@ git checkout .   # put my versions back over any defaults --adopt pulled in
 | Superwhisper | `omarchy`: tray panel | `omarchy install dictation superwhisper` |
 | Focus Timer | `omarchy`: bar widget | Flatpak from Flathub (`io.github.focustimerhq.FocusTimer`) |
 | Bazaar | Browsing and installing Flatpaks | Flatpak from Flathub (`io.github.kolunmi.Bazaar`) |
+| ZapZap | WhatsApp desktop client | Flatpak from Flathub (`com.rtosta.zapzap`) |
 | Claude Code | `omarchy`: default agent | `omarchy install ai cli claude` |
 | Proton VPN | `protonvpn`, `systemd`: auto-connects to US at login via CLI | `omarchy pkg add proton-vpn-cli proton-vpn-gtk-app` |
 | Syncthing | `~/Documents` sync (setup below) | `omarchy pkg add syncthing` |
@@ -67,6 +68,7 @@ Virtual machines (KVM/QEMU, libvirt, virt-manager; adds me to the `libvirt` and 
 | `omarchy` | `~/.config/omarchy/shell.json` | World clock cities (Phnom Penh, LA, NY, London, Dubai), Superwhisper in the tray, Tailscale widget, Focus Timer widget right of the weather |
 | | `~/.config/omarchy/bar/scripts/focustimer` | Script behind the Focus Timer bar widget |
 | | `~/.config/omarchy/defaults/agent` | Default AI agent: `claude` |
+| | `~/.config/omarchy/extensions/omarchy-menu.jsonc` | `Install > Flatpak` and `Remove > Flatpak` menu entries launching Bazaar |
 | `git` | `~/.config/git/config` | Omarchy's git defaults plus my name and email |
 | `bash` | `~/.bashrc` | Omarchy's bashrc plus `SSH_AUTH_SOCK` for Omarchy's `gcr-ssh-agent` |
 | `ssh` | `~/.ssh/config` | `AddKeysToAgent yes`, `alteredcarbon` host (only the config; keys are never in this repo) |

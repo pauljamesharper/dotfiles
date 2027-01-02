@@ -9,7 +9,7 @@ script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 
 # Arch packages without an Omarchy installer
 #   stow:               links this repo into ~
-#   flatpak:            for Focus Timer and Bazaar (below)
+#   flatpak:            for Focus Timer, Bazaar and ZapZap (below)
 #   syncthing:          ~/Documents sync with alteredcarbon
 #   hunspell-en_au:     EWS spell-check (ews-hunspell-dictionaries is en_AU)
 #   inkscape:           EWS paperback export: the LaTeX svg package converts SVGs with it
@@ -57,6 +57,9 @@ flatpak install --user --noninteractive flathub io.github.focustimerhq.FocusTime
 
 # Bazaar: app store for browsing and installing Flatpaks, from Flathub
 flatpak install --user --noninteractive flathub io.github.kolunmi.Bazaar
+
+# ZapZap: WhatsApp desktop client, from Flathub
+flatpak install --user --noninteractive flathub com.rtosta.zapzap
 
 # Other apps both machines have
 #   gparted:  partition editor
