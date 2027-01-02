@@ -9,7 +9,7 @@ Only files I've changed from Omarchy's defaults live here; everything else stays
 git clone git@github.com:pauljamesharper/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 install/packages.sh   # apps the configs expect (below); safe to re-run
-stow --adopt alacritty bash ssh git hypr omarchy protonvpn xremap
+stow --adopt alacritty bash ssh git hypr omarchy protonvpn xremap vdirsyncer khard khal
 stow --adopt --no-folding emacs     # link only my files; Emacs writes elpa/ etc. into the real ~/.config/emacs
 stow --adopt --no-folding systemd   # systemd ignores a symlinked .d folder
 git checkout .   # put my versions back over any defaults --adopt pulled in
@@ -46,7 +46,7 @@ git checkout .   # put my versions back over any defaults --adopt pulled in
 | GParted, usbutils, fwupd | Disk partitioning, `lsusb`, firmware updates | `omarchy pkg add gparted usbutils fwupd` |
 | KDE Connect | Phone pairing, notifications, file sharing | `omarchy pkg add kdeconnect`, plus ufw rules (below) |
 | EteSync-DAV | `systemd`: local CalDAV/CardDAV bridge for EteSync | GitHub release binary to `/usr/local/bin/etesync-dav` |
-| vdirsyncer, khard, khal | CLI CalDAV/CardDAV sync, contacts and calendar (pairs with EteSync-DAV) | `omarchy pkg add vdirsyncer khard khal` |
+| vdirsyncer, khard, khal | CLI CalDAV/CardDAV sync, contacts and calendar (EteSync + Google) | `omarchy pkg add vdirsyncer python-aiohttp-oauthlib khard khal` |
 | Discord, Telegram | `hypr`: `Super + Shift + D`, `Super + Shift + T` | `omarchy pkg add discord telegram-desktop` (removes any Discord web app launcher) |
 | Extra themes (`matrix`, `giants`, `cyber-steampunk`, `modus-vivendi`, `modus-operandi`) | Omarchy theme picker | `omarchy theme install <repo-url>` |
 
@@ -78,6 +78,9 @@ Virtual machines (KVM/QEMU, libvirt, virt-manager; adds me to the `libvirt` and 
 | `xremap` | `~/.config/xremap/config.yml` | Emacs navigation, mark/region (`C-Space`), editing, and `C-x` tab chords scoped to Brave and Brave web apps (`/^brave/`) |
 | `systemd` | `~/.config/systemd/user/emacs.service.d/graphical-session.conf`, `xremap.service`, `protonvpn.service`, `etesync-dav.service`, `flatpak-update.{service,timer}` | Emacs daemon, `xremap`, and Proton VPN CLI auto-connect start with the Hyprland session (`graphical-session.target`); `etesync-dav` starts with `default.target`; daily Flatpak auto-updates |
 | `protonvpn` | `~/.local/bin/protonvpn-autoconnect` | Waits for keyring & network and runs `protonvpn connect --country US` |
+| `vdirsyncer` | `~/.config/vdirsyncer/config` | Syncs EteSync (via `etesync-dav`) and Google calendars & contacts into `~/.local/share/{calendars,contacts}/`, fetching credentials from `pass` |
+| `khard` | `~/.config/khard/khard.conf` | CLI address book discovering synced EteSync and Google contact vdirs |
+| `khal` | `~/.config/khal/config` | CLI calendar discovering synced EteSync and Google calendar vdirs |
 
 ## Keybindings
 
@@ -116,6 +119,7 @@ Breaks take over the screen with Focus Timer's full-screen break overlay (its de
   (updates user Flatpaks daily and removes unused runtimes; `omarchy update` doesn't touch Flatpaks).
 - **Proton VPN:** sign in once with `protonvpn signin`, then after stowing `protonvpn` and `systemd`: `systemctl --user daemon-reload && systemctl --user enable --now protonvpn.service`.
 - **EteSync-DAV:** after `install/packages.sh` and stowing `systemd`, `systemctl --user daemon-reload && systemctl --user enable --now etesync-dav.service` (also enabled automatically if `systemd` is already stowed when running `install/packages.sh`), then open `http://localhost:37358/.web/login/` to sign in.
+- **vdirsyncer / khard / khal:** ensure `pass` contains `etesync`, `google/vdirsyncer/client_id`, and `google/vdirsyncer/client_secret`, then run `vdirsyncer discover && vdirsyncer sync && vdirsyncer metasync`. Optionally enable periodic sync with `systemctl --user enable --now vdirsyncer.timer`.
 - **Emacs:** `omarchy-emacs-setup` writes `omarchy.el`, `shell-bashrc` and `themes/` into `~/.config/emacs`; they're Omarchy-managed, so they aren't stowed.
   First launch installs the EWS packages from MELPA, so give it a minute.
 - **Syncthing:** `~/Documents` syncs with `alteredcarbon` (folder ID `documents`). On each machine: `systemctl --user enable --now syncthing.service`,

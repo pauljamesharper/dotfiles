@@ -1,0 +1,20 @@
+[calendars]
+[[etesync]]
+path = ~/.local/share/calendars/etesync/*
+type = discover
+
+[[google]]
+path = ~/.local/share/calendars/google/*
+type = discover
+addresses = harper.paul.j@gmail.com
+
+[locale]
+timeformat = %H:%M
+dateformat = %Y-%m-%d
+longdateformat = %Y-%m-%d
+datetimeformat = %Y-%m-%d %H:%M
+longdatetimeformat = %Y-%m-%d %H:%M
+firstweekday = 0
+
+[default]
+highlight_event_days = True
