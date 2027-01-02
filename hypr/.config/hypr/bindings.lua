@@ -54,6 +54,11 @@ o.rebind("SUPER + CTRL + SLASH", "Monitor scaling up", "omarchy-hyprland-monitor
 -- emacs.service daemon; falls back to a standalone Emacs if it isn't running.
 o.rebind("SUPER + SHIFT + N", "Emacs", "emacsclient -c -a emacs")
 
+-- mu4e email in Emacs client on SUPER+SHIFT+E / SUPER+SHIFT+ALT+E (was: HEY).
+-- Frame name "mu4e" matches the workspace 3 rule in hyprland.lua.
+o.rebind("SUPER + SHIFT + E", "Email", 'emacsclient -c -n -a "" -F \'((name . "mu4e"))\' -e "(mu4e)"')
+o.rebind("SUPER + SHIFT + ALT + E", "New email", 'emacsclient -c -n -a "" -F \'((name . "mu4e"))\' -e "(mu4e-compose-new)"')
+
 -- Native Discord on SUPER+SHIFT+D (focuses existing window if already open;
 -- also overrides Omarchy's conditional Docker TUI binding if lazydocker is installed).
 o.rebind("SUPER + SHIFT + D", "Discord", { launch = "discord", focus = "^discord$" })

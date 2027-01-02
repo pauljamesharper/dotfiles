@@ -1,0 +1,57 @@
+# isync (mbsync) configuration for Proton Mail Bridge and Gmail
+
+# --- Proton Mail (via Proton Mail Bridge) ---
+
+IMAPAccount proton
+Host 127.0.0.1
+Port 1143
+User pjharper@hardhatcriticalrisk.com
+PassCmd "pass show pjharper@hardhatcriticalrisk.com"
+AuthMechs LOGIN
+TLSType STARTTLS
+CertificateFile ~/.config/protonmail/bridge-v3/cert.pem
+
+IMAPStore proton-remote
+Account proton
+
+MaildirStore proton-local
+SubFolders Verbatim
+Path ~/Mail/proton/
+Inbox ~/Mail/proton/INBOX
+
+Channel proton
+Far :proton-remote:
+Near :proton-local:
+Patterns * !"All Mail"
+Create Both
+Expunge Both
+CopyArrivalDate yes
+SyncState *
+
+# --- Gmail ---
+
+IMAPAccount gmail
+Host imap.gmail.com
+Port 993
+User harper.paul.j@gmail.com
+PassCmd "pass show harper.paul.j@gmail.com"
+AuthMechs LOGIN
+TLSType IMAPS
+CertificateFile /etc/ssl/certs/ca-certificates.crt
+
+IMAPStore gmail-remote
+Account gmail
+
+MaildirStore gmail-local
+SubFolders Verbatim
+Path ~/Mail/gmail/
+Inbox ~/Mail/gmail/INBOX
+
+Channel gmail
+Far :gmail-remote:
+Near :gmail-local:
+Patterns * !"[Google Mail]/All Mail" !"[Google Mail]/Important" !"[Google Mail]/Starred"
+Create Both
+Expunge Both
+CopyArrivalDate yes
+SyncState *

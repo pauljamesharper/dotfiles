@@ -23,7 +23,16 @@ script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 #   khard:                   CLI CardDAV address book
 #   khal:                    CLI CalDAV calendar
 #   protonmail-bridge-core:  headless Proton Mail IMAP/SMTP bridge (ships protonmail-bridge.service)
-omarchy-pkg-add stow flatpak syncthing hunspell-en_au inkscape gimp aria2 transmission-gtk mpv anki vdirsyncer python-aiohttp-oauthlib khard khal protonmail-bridge-core
+#   isync:                   IMAP/Maildir sync (mbsync)
+#   msmtp:                   SMTP client for sending mail
+omarchy-pkg-add stow flatpak syncthing hunspell-en_au inkscape gimp aria2 transmission-gtk mpv anki vdirsyncer python-aiohttp-oauthlib khard khal protonmail-bridge-core isync msmtp
+
+# mu / mu4e: Maildir indexer and Emacs mail client (AUR).
+# Remove the preinstalled HEY email web app launcher (hypr: Super + Shift + E).
+omarchy-pkg-aur-add mu
+if [[ -f ~/.local/share/applications/HEY.desktop ]]; then
+  OMARCHY_REMOVE_NOTIFY=false omarchy webapp remove HEY
+fi
 
 # Full TeX Live (texlive-meta is every collection; texlive-lang is the language packs).
 # EWS PDF export needs latex, pdflatex, bibtex, dvipng; the paperback class

@@ -83,7 +83,10 @@
    "hunspell"
    "git"
    "khal"
-   "vdirsyncer"))
+   "vdirsyncer"
+   "mbsync"
+   "msmtp"
+   "mu"))
 
 ;;; LOOK AND FEEL
 
@@ -186,6 +189,7 @@
   :init
   (which-key-add-key-based-replacements
     "C-c k"   "Calendar (Khalel)"
+    "C-c m"   "Mail (mu4e)"
     "C-c w"   "Emacs Writing Studio"
     "C-c w b" "Bibliographic"
     "C-c w d" "Denote"
@@ -720,6 +724,104 @@
    ("C-c k e" . khalel-edit-calendar-event)
    ("C-c k x" . khalel-export-org-subtree-to-calendar)
    ("C-c k r" . khalel-refresh-khal-calendar-list)))
+
+;; Email with mu4e, mbsync and msmtp
+
+(use-package mu4e
+  :ensure nil
+  :load-path "/usr/share/emacs/site-lisp/mu4e"
+  :commands (mu4e mu4e-compose-new mu4e-update-mail-and-index mu4e-search mu4e-search-bookmark)
+  :custom
+  (mail-user-agent 'mu4e-user-agent)
+  (mu4e-get-mail-command "mbsync -a")
+  (mu4e-update-interval 300)
+  (mu4e-change-filenames-when-moving t)
+  ;; Proton Mail Bridge and Gmail both save sent mail server-side.
+  (mu4e-sent-messages-behavior 'delete)
+  (mu4e-context-policy 'pick-first)
+  (mu4e-compose-context-policy 'ask)
+  (mu4e-confirm-quit nil)
+  (mu4e-attachment-dir "~/Downloads")
+  ;; HTML mail rendering (press `a v' in message view to open in browser)
+  (shr-use-fonts t)
+  (shr-color-visible-luminance-min 60)
+  ;; Sending mail through msmtp based on the active From: header
+  (sendmail-program "msmtp")
+  (send-mail-function #'sendmail-send-it)
+  (message-send-mail-function #'message-send-mail-with-sendmail)
+  (message-sendmail-extra-arguments '("--read-envelope-from"))
+  (message-sendmail-f-is-evil t)
+  (mail-specify-envelope-from t)
+  (mail-envelope-from 'header)
+  (message-kill-buffer-on-exit t)
+  (mu4e-bookmarks
+   '((:name "Inboxes"
+      :query "maildir:/proton/INBOX OR maildir:/gmail/INBOX"
+      :key ?i
+      :favorite t)
+     (:name "Unread messages"
+      :query "flag:unread AND NOT flag:trashed"
+      :key ?u)
+     (:name "Unread Proton folders"
+      :query "maildir:\"/proton/Folders/*\" AND flag:unread"
+      :key ?n)
+     (:name "Today's messages"
+      :query "date:today..now AND NOT flag:trashed"
+      :key ?t)
+     (:name "Last 7 days"
+      :query "date:7d..now AND NOT flag:trashed"
+      :hide-unread t
+      :key ?w)))
+  :config
+  (require 'mu4e-org)
+  (setq mu4e-contexts
+        (list
+         (make-mu4e-context
+          :name "proton"
+          :match-func
+          (lambda (msg)
+            (when msg
+              (string-prefix-p "/proton" (mu4e-message-field msg :maildir))))
+          :vars
+          '((user-mail-address      . "pjharper@hardhatcriticalrisk.com")
+            (user-full-name         . "Paul Harper")
+            (mu4e-drafts-folder     . "/proton/Drafts")
+            (mu4e-sent-folder       . "/proton/Sent")
+            (mu4e-refile-folder     . "/proton/Archive")
+            (mu4e-trash-folder      . "/proton/Trash")
+            (mu4e-maildir-shortcuts
+             . ((:maildir "/proton/INBOX"   :key ?i :name "Proton Inbox")
+                (:maildir "/proton/Archive" :key ?a :name "Archive")
+                (:maildir "/proton/Sent"    :key ?s :name "Sent")
+                (:maildir "/proton/Drafts"  :key ?d :name "Drafts")
+                (:maildir "/proton/Trash"   :key ?t :name "Trash")))))
+         (make-mu4e-context
+          :name "gmail"
+          :match-func
+          (lambda (msg)
+            (when msg
+              (string-prefix-p "/gmail" (mu4e-message-field msg :maildir))))
+          :vars
+          '((user-mail-address      . "harper.paul.j@gmail.com")
+            (user-full-name         . "Paul Harper")
+            (mu4e-drafts-folder     . "/gmail/[Google Mail]/Drafts")
+            (mu4e-sent-folder       . "/gmail/[Google Mail]/Sent Mail")
+            (mu4e-refile-folder     . "/gmail/Archive")
+            (mu4e-trash-folder      . "/gmail/[Google Mail]/Bin")
+            (mu4e-maildir-shortcuts
+             . ((:maildir "/gmail/INBOX"                   :key ?i :name "Gmail Inbox")
+                (:maildir "/gmail/Action"                  :key ?a :name "Action")
+                (:maildir "/gmail/Waiting For"             :key ?w :name "Waiting For")
+                (:maildir "/gmail/Defer"                   :key ?f :name "Defer")
+                (:maildir "/gmail/[Google Mail]/Sent Mail" :key ?s :name "Sent")
+                (:maildir "/gmail/[Google Mail]/Drafts"    :key ?d :name "Drafts")
+                (:maildir "/gmail/[Google Mail]/Bin"       :key ?t :name "Bin")))))))
+  :bind
+  (("C-c m m" . mu4e)
+   ("C-c m c" . mu4e-compose-new)
+   ("C-c m u" . mu4e-update-mail-and-index)
+   ("C-c m s" . mu4e-search)
+   ("C-c m b" . mu4e-search-bookmark)))
 
 ;; FILE MANAGEMENT
 

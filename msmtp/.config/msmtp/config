@@ -1,0 +1,26 @@
+# msmtp configuration for Proton Mail Bridge and Gmail
+
+defaults
+auth           on
+tls            on
+tls_trust_file /etc/ssl/certs/ca-certificates.crt
+logfile        ~/.local/state/msmtp.log
+
+account        proton
+host           127.0.0.1
+port           1025
+tls_starttls   on
+tls_trust_file ~/.config/protonmail/bridge-v3/cert.pem
+from           pjharper@hardhatcriticalrisk.com
+user           pjharper@hardhatcriticalrisk.com
+passwordeval   "pass show pjharper@hardhatcriticalrisk.com"
+
+account        gmail
+host           smtp.gmail.com
+port           587
+tls_starttls   on
+from           harper.paul.j@gmail.com
+user           harper.paul.j@gmail.com
+passwordeval   "pass show harper.paul.j@gmail.com"
+
+account default : proton

@@ -9,7 +9,7 @@ Only files I've changed from Omarchy's defaults live here; everything else stays
 git clone git@github.com:pauljamesharper/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 install/packages.sh   # apps the configs expect (below); safe to re-run
-stow --adopt alacritty bash ssh git hypr omarchy protonvpn xremap vdirsyncer khard khal
+stow --adopt alacritty bash ssh git hypr omarchy protonvpn xremap vdirsyncer khard khal isync msmtp
 stow --adopt --no-folding emacs     # link only my files; Emacs writes elpa/ etc. into the real ~/.config/emacs
 stow --adopt --no-folding systemd   # systemd ignores a symlinked .d folder
 git checkout .   # put my versions back over any defaults --adopt pulled in
@@ -48,6 +48,8 @@ git checkout .   # put my versions back over any defaults --adopt pulled in
 | EteSync-DAV | `systemd`: local CalDAV/CardDAV bridge for EteSync | GitHub release binary to `/usr/local/bin/etesync-dav` |
 | vdirsyncer, khard, khal | CLI CalDAV/CardDAV sync, contacts and calendar (EteSync + Google) | `omarchy pkg add vdirsyncer python-aiohttp-oauthlib khard khal` |
 | Proton Mail Bridge (core) | `systemd`: headless Proton Mail IMAP/SMTP bridge | `omarchy pkg add protonmail-bridge-core` |
+| isync (`mbsync`), msmtp | `isync`, `msmtp`: IMAP/Maildir sync and SMTP sending (Proton Mail Bridge + Gmail) | `omarchy pkg add isync msmtp` |
+| mu (`mu4e`) | `emacs`: Maildir indexer and Emacs email client | `omarchy pkg aur add mu` |
 | Discord, Telegram | `hypr`: `Super + Shift + D`, `Super + Shift + T` | `omarchy pkg add discord telegram-desktop` (removes any Discord web app launcher) |
 | Extra themes (`matrix`, `giants`, `cyber-steampunk`, `modus-vivendi`, `modus-operandi`) | Omarchy theme picker | `omarchy theme install <repo-url>` |
 
@@ -67,7 +69,7 @@ Virtual machines (KVM/QEMU, libvirt, virt-manager; adds me to the `libvirt` and 
 | Package | Files | What's changed |
 |---|---|---|
 | `alacritty` | `~/.config/alacritty/alacritty.toml` | Omarchy's Alacritty defaults with font size set to `11.5` |
-| `hypr` | `~/.config/hypr/bindings.lua`, `~/.config/hypr/input.lua` | Vim-style keys (below), Nautilus as file manager, Emacs on `Super + Shift + N`, Discord on `Super + Shift + D`, Telegram on `Super + Shift + T`; clears Omarchy's `omarchy:shift_caps_compose` XKB option so keyd owns Caps Lock |
+| `hypr` | `~/.config/hypr/hyprland.lua`, `bindings.lua`, `input.lua` | Workspace rules (WS 2: OpenCode/DSH/Antigravity, WS 3: mu4e, WS 4: Discord/Slack, WS 5: Telegram), Vim-style keys (below), Nautilus as file manager, Emacs on `Super + Shift + N`, mu4e on `Super + Shift + E`, Discord on `Super + Shift + D`, Telegram on `Super + Shift + T`; clears Omarchy's `omarchy:shift_caps_compose` XKB option so keyd owns Caps Lock |
 | `omarchy` | `~/.config/omarchy/shell.json` | World clock cities (Phnom Penh, LA, NY, London, Dubai), Superwhisper in the tray, Tailscale widget, Focus Timer widget right of the weather |
 | | `~/.config/omarchy/bar/scripts/focustimer` | Script behind the Focus Timer bar widget |
 | | `~/.config/omarchy/defaults/agent` | Default AI agent: `claude` |
@@ -82,6 +84,8 @@ Virtual machines (KVM/QEMU, libvirt, virt-manager; adds me to the `libvirt` and 
 | `vdirsyncer` | `~/.config/vdirsyncer/config` | Syncs EteSync (via `etesync-dav`) and Google calendars & contacts into `~/.local/share/{calendars,contacts}/`, fetching credentials from `pass` |
 | `khard` | `~/.config/khard/khard.conf` | CLI address book discovering synced EteSync and Google contact vdirs |
 | `khal` | `~/.config/khal/config` | CLI calendar discovering synced EteSync and Google calendar vdirs |
+| `isync` | `~/.config/isyncrc` | Syncs Proton Mail (via Bridge) and Gmail into `~/Mail/{proton,gmail}`, fetching passwords from `pass` |
+| `msmtp` | `~/.config/msmtp/config` | SMTP client for Proton Mail (via Bridge, default) and Gmail, fetching passwords from `pass` |
 
 ## Keybindings
 
@@ -95,6 +99,8 @@ Virtual machines (KVM/QEMU, libvirt, virt-manager; adds me to the `libvirt` and 
 | `Super + Y` / `Super + Alt + Y` | Cycle workspace layout forward / back (was `Super + L`) |
 | `Super + U` | Toggle window split (was `Super + J`) |
 | `Super + Shift + N` | `emacsclient -c` on the Emacs daemon (was the default editor) |
+| `Super + Shift + E` | `mu4e` in an `emacsclient` frame (was HEY email) |
+| `Super + Shift + Alt + E` | Compose new email in `mu4e` (was HEY new email) |
 | `Super + Shift + D` | Native Discord (focus if already open) |
 | `Super + Shift + T` | Native Telegram (focus if already open; Activity moved to `Super + Shift + Alt + T`) |
 | `Super + Shift + Alt + T` | Activity (`btop`, was `Super + Shift + T`) |
@@ -122,6 +128,7 @@ Breaks take over the screen with Focus Timer's full-screen break overlay (its de
 - **EteSync-DAV:** after `install/packages.sh` and stowing `systemd`, `systemctl --user daemon-reload && systemctl --user enable --now etesync-dav.service` (also enabled automatically if `systemd` is already stowed when running `install/packages.sh`), then open `http://localhost:37358/.web/login/` to sign in.
 - **vdirsyncer / khard / khal:** ensure `pass` contains `etesync`, `google/vdirsyncer/client_id`, and `google/vdirsyncer/client_secret`, then run `vdirsyncer discover && vdirsyncer sync && vdirsyncer metasync`. Optionally enable periodic sync with `systemctl --user enable --now vdirsyncer.timer`.
 - **Proton Mail Bridge (core):** sign in once with `protonmail-bridge-core --cli` (`login`, then `info` for IMAP/SMTP credentials, then `exit`), then after stowing `systemd`: `systemctl --user daemon-reload && systemctl --user enable --now protonmail-bridge.service`.
+- **isync (`mbsync`) / msmtp / mu (`mu4e`):** ensure `pass` contains `pjharper@hardhatcriticalrisk.com` (Bridge password) and `harper.paul.j@gmail.com` (Gmail App Password), export the Bridge TLS certificate to `~/.config/protonmail/bridge-v3/cert.pem` (`openssl s_client -starttls imap -connect 127.0.0.1:1143 </dev/null 2>/dev/null | openssl x509 -outform PEM > ~/.config/protonmail/bridge-v3/cert.pem`), create `mkdir -p ~/Mail/{proton,gmail}`, run `mbsync -a`, then initialize the index with `mu init --maildir=~/Mail --my-address=pjharper@hardhatcriticalrisk.com --my-address=harper.paul.j@gmail.com && mu index`.
 - **Emacs:** `omarchy-emacs-setup` writes `omarchy.el`, `shell-bashrc` and `themes/` into `~/.config/emacs`; they're Omarchy-managed, so they aren't stowed.
   First launch installs the EWS packages from MELPA, so give it a minute.
 - **Syncthing:** `~/Documents` syncs with `alteredcarbon` (folder ID `documents`). On each machine: `systemctl --user enable --now syncthing.service`,
