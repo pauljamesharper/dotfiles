@@ -22,7 +22,8 @@ script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 #   python-aiohttp-oauthlib: Google OAuth2 support for vdirsyncer
 #   khard:                   CLI CardDAV address book
 #   khal:                    CLI CalDAV calendar
-omarchy-pkg-add stow flatpak syncthing hunspell-en_au inkscape gimp aria2 transmission-gtk mpv anki vdirsyncer python-aiohttp-oauthlib khard khal
+#   protonmail-bridge-core:  headless Proton Mail IMAP/SMTP bridge (ships protonmail-bridge.service)
+omarchy-pkg-add stow flatpak syncthing hunspell-en_au inkscape gimp aria2 transmission-gtk mpv anki vdirsyncer python-aiohttp-oauthlib khard khal protonmail-bridge-core
 
 # Full TeX Live (texlive-meta is every collection; texlive-lang is the language packs).
 # EWS PDF export needs latex, pdflatex, bibtex, dvipng; the paperback class

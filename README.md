@@ -47,6 +47,7 @@ git checkout .   # put my versions back over any defaults --adopt pulled in
 | KDE Connect | Phone pairing, notifications, file sharing | `omarchy pkg add kdeconnect`, plus ufw rules (below) |
 | EteSync-DAV | `systemd`: local CalDAV/CardDAV bridge for EteSync | GitHub release binary to `/usr/local/bin/etesync-dav` |
 | vdirsyncer, khard, khal | CLI CalDAV/CardDAV sync, contacts and calendar (EteSync + Google) | `omarchy pkg add vdirsyncer python-aiohttp-oauthlib khard khal` |
+| Proton Mail Bridge (core) | Headless Proton Mail IMAP/SMTP bridge | `omarchy pkg add protonmail-bridge-core` (ships `protonmail-bridge.service`) |
 | Discord, Telegram | `hypr`: `Super + Shift + D`, `Super + Shift + T` | `omarchy pkg add discord telegram-desktop` (removes any Discord web app launcher) |
 | Extra themes (`matrix`, `giants`, `cyber-steampunk`, `modus-vivendi`, `modus-operandi`) | Omarchy theme picker | `omarchy theme install <repo-url>` |
 
@@ -120,6 +121,7 @@ Breaks take over the screen with Focus Timer's full-screen break overlay (its de
 - **Proton VPN:** sign in once with `protonvpn signin`, then after stowing `protonvpn` and `systemd`: `systemctl --user daemon-reload && systemctl --user enable --now protonvpn.service`.
 - **EteSync-DAV:** after `install/packages.sh` and stowing `systemd`, `systemctl --user daemon-reload && systemctl --user enable --now etesync-dav.service` (also enabled automatically if `systemd` is already stowed when running `install/packages.sh`), then open `http://localhost:37358/.web/login/` to sign in.
 - **vdirsyncer / khard / khal:** ensure `pass` contains `etesync`, `google/vdirsyncer/client_id`, and `google/vdirsyncer/client_secret`, then run `vdirsyncer discover && vdirsyncer sync && vdirsyncer metasync`. Optionally enable periodic sync with `systemctl --user enable --now vdirsyncer.timer`.
+- **Proton Mail Bridge (core):** sign in once with `protonmail-bridge-core --cli` (`login`, then `info` for IMAP/SMTP credentials, then `exit`), then enable the Arch-shipped user service: `systemctl --user enable --now protonmail-bridge.service`.
 - **Emacs:** `omarchy-emacs-setup` writes `omarchy.el`, `shell-bashrc` and `themes/` into `~/.config/emacs`; they're Omarchy-managed, so they aren't stowed.
   First launch installs the EWS packages from MELPA, so give it a minute.
 - **Syncthing:** `~/Documents` syncs with `alteredcarbon` (folder ID `documents`). On each machine: `systemctl --user enable --now syncthing.service`,
