@@ -61,3 +61,6 @@ o.rebind("SUPER + SHIFT + D", "Discord", { launch = "discord", focus = "^discord
 -- Native Telegram on SUPER+SHIFT+T (was: Activity, moved to SUPER+SHIFT+ALT+T).
 o.rebind("SUPER + SHIFT + T", "Telegram", { launch = "Telegram", focus = "^(org\\.telegram\\.desktop|TelegramDesktop)$" })
 o.rebind("SUPER + SHIFT + ALT + T", "Activity", { tui = "btop" })
+
+-- Antigravity on SUPER+SHIFT+A (was: ChatGPT).
+o.rebind("SUPER + SHIFT + A", "Antigravity", "omarchy-agent --agent agy --app-id=org.omarchy.agy")
