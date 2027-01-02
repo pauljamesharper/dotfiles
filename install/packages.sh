@@ -18,7 +18,10 @@ script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 #   transmission-gtk:   BitTorrent client
 #   mpv:                media player (also Anki audio playback)
 #   anki:               spaced repetition flashcards
-omarchy-pkg-add stow flatpak syncthing hunspell-en_au inkscape gimp aria2 transmission-gtk mpv anki
+#   vdirsyncer:         CalDAV/CardDAV sync (pairs with EteSync-DAV)
+#   khard:              CLI CardDAV address book
+#   khal:               CLI CalDAV calendar
+omarchy-pkg-add stow flatpak syncthing hunspell-en_au inkscape gimp aria2 transmission-gtk mpv anki vdirsyncer khard khal
 
 # Full TeX Live (texlive-meta is every collection; texlive-lang is the language packs).
 # EWS PDF export needs latex, pdflatex, bibtex, dvipng; the paperback class

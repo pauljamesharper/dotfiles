@@ -46,6 +46,7 @@ git checkout .   # put my versions back over any defaults --adopt pulled in
 | GParted, usbutils, fwupd | Disk partitioning, `lsusb`, firmware updates | `omarchy pkg add gparted usbutils fwupd` |
 | KDE Connect | Phone pairing, notifications, file sharing | `omarchy pkg add kdeconnect`, plus ufw rules (below) |
 | EteSync-DAV | `systemd`: local CalDAV/CardDAV bridge for EteSync | GitHub release binary to `/usr/local/bin/etesync-dav` |
+| vdirsyncer, khard, khal | CLI CalDAV/CardDAV sync, contacts and calendar (pairs with EteSync-DAV) | `omarchy pkg add vdirsyncer khard khal` |
 | Discord, Telegram | `hypr`: `Super + Shift + D`, `Super + Shift + T` | `omarchy pkg add discord telegram-desktop` (removes any Discord web app launcher) |
 | Extra themes (`matrix`, `giants`, `cyber-steampunk`, `modus-vivendi`, `modus-operandi`) | Omarchy theme picker | `omarchy theme install <repo-url>` |
 
